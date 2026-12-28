@@ -11,5 +11,7 @@
 .row p { margin: 0; overflow-wrap: anywhere; }
 .row .facts { font-size: 16px; }
 .row small { color: var(--soft); font-size: 15px; }
+.strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.strip img { display: block; width: 104px; height: 104px; object-fit: cover; border: 2px solid var(--ink); }
 .row button { justify-self: start; font: inherit; font-size: 15px; color: var(--soft); background: none; border: 0; padding: 6px 0; text-decoration: underline; cursor: pointer; }
-@media (min-width: 760px) { .row { grid-template-columns: 1fr 1fr; } .row h2, .row .notes { grid-column: 1 / -1; } }
+@media (min-width: 760px) { .row { grid-template-columns: 1fr 1fr; } .row h2, .row .notes, .row .strip { grid-column: 1 / -1; } }

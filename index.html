@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://subletapi.vibingcode.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; connect-src 'self' https://subletapi.vibingcode.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <title>Sublet Club: someone's leaving, someone's arriving</title>
 <meta name="description" content="Leaving for a few months, or need a place for a few months? Sublet Club connects you. It's free, for both of you.">
 <meta property="og:title" content="Someone's leaving. Someone's arriving.">
@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#F6F2E7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
 <body>
 <header class="top"><a class="logo" href="/"><svg viewBox="0 0 34 40" aria-hidden="true"><path fill="#FFC83D" d="M0 0h34v26H0zM0 26h5v14H0zM7.200 26h5v14h-5zM14.500 26h5v14h-5zM29 26h5v14h-5z"/></svg>Sublet Club</a></header>
@@ -100,6 +100,18 @@
   </div>
 </fieldset>
 
+<div class="q" data-field="details" data-show="leaving" role="group" aria-labelledby="details-title">
+  <h2 class="big" id="details-title">Beds, baths and photos</h2>
+  <div id="details">
+    <div class="chips" id="beds" role="radiogroup" aria-label="Beds"></div>
+    <div class="chips second" id="baths" role="radiogroup" aria-label="Baths"></div>
+    <div id="photos"></div>
+    <p class="hint">Up to 10 photos. Leave out faces, mail and anything that shows your address. We ask you before we show them to anyone.</p>
+  </div>
+  <p class="later-note" id="later-note" hidden>No problem. You'll get your own link to add them once you've sent this.</p>
+  <div class="choice"><button type="button" class="next" id="details-ok">Continue</button><button type="button" class="again" id="details-later">I'll add them later</button></div>
+</div>
+
 <div class="q" data-field="budget" data-show="leaving arriving">
   <label class="big" for="budget" id="budget-title">Rent a month</label>
   <div class="money"><span>$</span><input id="budget" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="2,500"></div>
@@ -107,7 +119,7 @@
 </div>
 
 <div class="q" data-field="notes" data-optional>
-  <label class="big" for="notes">Anything else? <i>optional</i></label>
+  <label class="big" for="notes"><span id="notes-title">Anything else?</span> <i>optional</i></label>
   <textarea id="notes" rows="3" maxlength="1000"></textarea>
   <p class="hint">Furnished, pets, near a train. Stick to the place and the dates, not the kind of person you want.</p>
 </div>
@@ -137,7 +149,9 @@
 
 <section id="done" class="done" hidden tabindex="-1">
   <div id="flyer-done"></div>
-  <div><h1 id="done-title"></h1><p id="done-text"></p><p>Meanwhile, we're <a href="https://www.instagram.com/thesubletclub/" rel="noopener">@thesubletclub</a> on Instagram.</p>
+  <div><h1 id="done-title"></h1><p id="done-text"></p>
+  <div id="own" class="own" hidden><p id="own-text"></p><p><a id="own-link" target="_blank" rel="noopener">Your place</a></p><button class="next" id="own-copy" type="button">Copy the link</button></div>
+  <p>Meanwhile, we're <a href="https://www.instagram.com/thesubletclub/" rel="noopener">@thesubletclub</a> on Instagram.</p>
   <button class="again" id="again" type="button">Send another one</button></div>
 </section>
 </main>
@@ -146,6 +160,7 @@
 
 <datalist id="nyc"></datalist>
 <noscript><p class="fail">This form needs JavaScript. You can also message @thesubletclub on Instagram.</p></noscript>
-<script src="app.js?v=2"></script>
+<script src="place.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

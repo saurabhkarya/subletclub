@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; connect-src 'self' https://subletapi.vibingcode.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Your place · Sublet Club</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css?v=3">
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><svg viewBox="0 0 34 40" aria-hidden="true"><path fill="#FFC83D" d="M0 0h34v26H0zM0 26h5v14H0zM7.200 26h5v14h-5zM14.500 26h5v14h-5zM29 26h5v14h-5z"/></svg>Sublet Club</a></header>
+<main class="rules">
+<h1>Your place</h1>
+<p id="where" role="status">Loading…</p>
+<form id="form" novalidate hidden>
+<fieldset class="q"><legend>Beds and baths</legend><div class="chips" id="beds"></div><div class="chips second" id="baths"></div></fieldset>
+<div class="q"><h2 class="big">Photos</h2><div id="photos"></div><p class="hint">Up to 10. Leave out faces, mail and anything that shows your address. We ask you before we show them to anyone.</p></div>
+<div class="q"><label class="big" for="notes">Describe your place <i>optional</i></label><textarea id="notes" rows="4" maxlength="1000"></textarea><p class="hint">Furnished, pets, near a train. Stick to the place and the dates, not the kind of person you want.</p></div>
+<p class="fail" id="fail" role="alert" hidden></p>
+<button class="send" id="send" type="submit">Save</button>
+<p class="hint" id="saved" role="status"></p>
+</form>
+</main>
+<footer><span><a href="/">Sublet Club</a> <a href="rules.html">Rules and privacy</a></span></footer>
+<script src="place.js?v=3"></script>
+<script src="add.js?v=3"></script>
+</body>
+</html>

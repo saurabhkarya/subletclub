@@ -9,6 +9,7 @@ const call = (path, opt = {}) => fetch(API + path, { ...opt, headers: { Authoriz
 const nice = s => new Date(s + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const NAMES = { "": "Everyone", leaving: "Leaving", arriving: "Arriving", later: "Later" };
 let list = [], side = "";
+const pics = {};
 const where = s => [...new Set([s.home_city, ...s.cities].filter(Boolean))];
 
 function facts(s) {
@@ -17,7 +18,8 @@ function facts(s) {
   const n = Math.round((Date.parse(s.end) - Date.parse(s.start)) / 864e5);
   const dates = s.start && s.end ? `${nice(s.start)} to ${nice(s.end)} (${n} ${n === 1 ? "day" : "days"}${s.flexible ? ", can move" : ""})` : s.start ? "From " + nice(s.start) : s.end ? "Until " + nice(s.end) : "";
   return [s.side === "leaving" ? home : look, dates, s.dates_unsure && "Not sure of dates yet", n > 0 && n < 30 && "Short stay: check the law before connecting them",
-    { whole: "Whole place", room: "A room", either: "Whole place or room" }[s.place], (s.side === "arriving" ? "Up to $" : "$") + s.budget.toLocaleString("en-US") + " a month"];
+    { whole: "Whole place", room: "A room", either: "Whole place or room" }[s.place], s.beds && `${s.beds === "Studio" ? "Studio" : s.beds + " bed"}, ${s.baths} bath`, s.details_later && "Adding details and photos later",
+    (s.side === "arriving" ? "Up to $" : "$") + s.budget.toLocaleString("en-US") + " a month"];
 }
 function draw() {
   const city = $("city").value, show = list.filter(s => (!side || s.side === side) && (!city || where(s).includes(city)));
@@ -30,6 +32,20 @@ function draw() {
     const p = el("p"); p.append(mail); c.append(p); if (s.contact) c.append(el("p", "", s.contact));
     c.append(el("small", "", "Sent " + new Date(s.created).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })));
     row.append(h, f, c); if (s.notes) row.append(el("p", "notes", "“" + s.notes + "”"));
+    if (s.photos.length) {
+      const strip = el("div", "strip");
+      s.photos.forEach(async (id, n) => {
+        const a = el("a"), i = el("img"); a.target = "_blank"; i.alt = `${s.name}, photo ${n + 1}`; a.append(i); strip.append(a);
+        pics[id] ||= call("/api/photos/" + id).then(async r => { if (!r.ok) throw new Error("photo"); return URL.createObjectURL(await r.blob()); });
+        try { i.src = a.href = await pics[id]; } catch { delete pics[id]; a.replaceWith("Photo didn't load"); }
+      });
+      row.append(strip);
+    }
+    if (s.token) {
+      const copy = el("button", "", "Copy their link to add photos"); copy.type = "button";
+      copy.onclick = async () => { try { await navigator.clipboard.writeText(new URL("add.html#t=" + s.token, location.href).href); copy.textContent = "Copied"; } catch { copy.textContent = "Couldn't copy"; } };
+      row.append(copy);
+    }
     del.type = "button";
     del.onclick = async () => {
       if (!confirm(`Delete ${s.name}'s sign-up for good?`)) return;

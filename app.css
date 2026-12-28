@@ -84,6 +84,25 @@ textarea { resize: vertical; display: block; }
 .send:disabled { opacity: .6; cursor: default; }
 .again { background: none; color: var(--ink); font-size: 17px; padding: 11px 18px; margin-top: 14px; }
 
+.next { font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; border: 2px solid var(--ink); border-radius: 0; background: var(--ink); color: var(--paper); padding: 11px 18px; }
+.choice { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+.choice .again { margin: 0; }
+.chips.second { margin-top: 14px; }
+h2.big { margin-top: 0; }
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 18px 0 12px; }
+.photos:empty { margin: 9px 0; }
+.photos figure { margin: 0; }
+.photos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--ink); }
+.photos button { font: inherit; font-size: 15px; color: var(--soft); background: none; border: 0; padding: 7px 0; text-decoration: underline; cursor: pointer; }
+.pick { position: relative; display: flex; align-items: center; justify-content: center; min-height: 84px; border: 2px dashed var(--ink); font-weight: 800; cursor: pointer; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.pick:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+.later-note { margin: 0; }
+.own { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 18px 0; margin: 22px 0; }
+.own p { margin: 0 0 12px; }
+.rules form { margin-top: 30px; }
+.rules .big { font-size: 23px; margin: 0 0 14px; }
+
 /* The flyer: the answers, typed onto the sheet. Yellow = leaving, ink = arriving, paper = later. */
 .flyer { --sheet: var(--yellow); --type: var(--ink); max-width: 320px; }
 .flyer.arriving { --sheet: var(--ink); --type: var(--yellow); }
