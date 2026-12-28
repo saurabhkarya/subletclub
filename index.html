@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://subletapi.vibingcode.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Sublet Club: someone's leaving, someone's arriving</title>
+<meta name="description" content="Leaving for a few months, or need a place for a few months? Sublet Club connects you. It's free, for both of you.">
+<meta property="og:title" content="Someone's leaving. Someone's arriving.">
+<meta property="og:description" content="Sublet Club connects them. It's free, for both of you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://subletclub.com/">
+<meta property="og:image" content="https://subletclub.com/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F2E7">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css?v=2">
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><svg viewBox="0 0 34 40" aria-hidden="true"><path fill="#FFC83D" d="M0 0h34v26H0zM0 26h5v14H0zM7.200 26h5v14h-5zM14.500 26h5v14h-5zM29 26h5v14h-5z"/></svg>Sublet Club</a></header>
+
+<div class="progress" id="progress"><div class="track" id="track" role="progressbar" aria-label="How far through the form you are" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></div><span id="step"></span></div>
+
+<main>
+<div id="page" class="grid">
+<div class="main">
+<section class="intro">
+  <h1>Someone's leaving.<br>Someone's arriving.</h1>
+  <p>Sublet Club connects them. It's free, for both of you.</p>
+</section>
+
+<form id="form" novalidate>
+<fieldset class="q" data-field="side">
+  <legend>Which one are you?</legend>
+  <div class="sides">
+    <label class="side leaving"><input type="radio" name="side" value="leaving"><b>I'm leaving</b><span>I have a place</span></label>
+    <label class="side arriving"><input type="radio" name="side" value="arriving"><b>I'm arriving</b><span>I need a place</span></label>
+    <label class="side later"><input type="radio" name="side" value="later"><b>Not right now</b><span>But I might, later</span></label>
+  </div>
+</fieldset>
+
+<div id="rest" hidden>
+<fieldset class="q" data-field="later" data-show="later">
+  <legend>What might you do?</legend>
+  <p class="hint">Pick one or both.</p>
+  <div class="chips">
+    <label class="chip"><input type="checkbox" name="later_sublet"><span>Sublet my place</span></label>
+    <label class="chip"><input type="checkbox" name="later_look"><span>Look for a sublet</span></label>
+  </div>
+</fieldset>
+
+<fieldset class="q" data-show="leaving sublet">
+  <legend id="home-title">Where's your place?</legend>
+  <div class="pair">
+    <div class="f" data-field="home_city"><label for="home_city">City</label><select id="home_city"></select>
+      <input id="home_city_other" type="text" maxlength="60" placeholder="Which city?" aria-label="Which city?" hidden></div>
+    <div class="f" data-field="home_area"><label for="home_area">Area</label><input id="home_area" type="text" list="nyc" maxlength="80" autocomplete="off"></div>
+  </div>
+  <p class="hint">Just the area. No address needed.</p>
+</fieldset>
+
+<fieldset class="q" data-field="cities" data-show="arriving look">
+  <legend id="cities-title">Where do you want to be?</legend>
+  <p class="hint">Pick as many as you like.</p>
+  <div class="chips" id="cities"></div>
+  <input id="cities_other" type="text" maxlength="60" placeholder="Which city?" aria-label="Which other city?" hidden>
+  <div class="f gap" data-field="areas"><label for="areas">Areas you'd like <i>optional</i></label><input id="areas" type="text" maxlength="300" placeholder="Chelsea, Williamsburg" autocomplete="off"></div>
+</fieldset>
+
+<fieldset class="q" data-show="leaving arriving">
+  <legend id="dates-title">When?</legend>
+  <div class="pair">
+    <div class="f" data-field="start"><label for="start">From</label><input id="start" type="date"></div>
+    <div class="f" data-field="end"><label for="end">Until</label><input id="end" type="date"></div>
+  </div>
+  <p class="count typed" id="count" aria-live="polite"></p>
+  <label class="tick" id="flexible-row"><input type="checkbox" id="flexible"><span>My dates can move a bit</span></label>
+  <label class="tick"><input type="checkbox" id="dates_unsure"><span id="unsure-text">I'm not sure yet</span></label>
+  <p class="hint" id="unsure-hint" hidden>Add a date if you know one, or leave them blank.</p>
+</fieldset>
+
+<fieldset class="q" data-field="roughly" data-show="later">
+  <legend>Roughly when?</legend>
+  <div class="chips" id="roughly">
+    <label class="chip"><input type="radio" name="roughly" value="0-3 months"><span>Next 3 months</span></label>
+    <label class="chip"><input type="radio" name="roughly" value="3-6 months"><span>3 to 6 months</span></label>
+    <label class="chip"><input type="radio" name="roughly" value="6-12 months"><span>6 to 12 months</span></label>
+    <label class="chip"><input type="radio" name="roughly" value="Over a year"><span>Over a year</span></label>
+    <label class="chip"><input type="radio" name="roughly" value=""><span>No idea yet</span></label>
+  </div>
+</fieldset>
+
+<fieldset class="q" data-field="place" data-show="leaving arriving">
+  <legend id="place-title">What kind of place?</legend>
+  <div class="chips">
+    <label class="chip"><input type="radio" name="place" value="whole"><span>Whole place</span></label>
+    <label class="chip"><input type="radio" name="place" value="room"><span>A room</span></label>
+    <label class="chip" data-show="arriving"><input type="radio" name="place" value="either"><span>Either</span></label>
+  </div>
+</fieldset>
+
+<div class="q" data-field="budget" data-show="leaving arriving">
+  <label class="big" for="budget" id="budget-title">Rent a month</label>
+  <div class="money"><span>$</span><input id="budget" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="2,500"></div>
+  <p class="hint" data-show="leaving">If your place is rent-stabilized, the law limits what you can charge.</p>
+</div>
+
+<div class="q" data-field="notes" data-optional>
+  <label class="big" for="notes">Anything else? <i>optional</i></label>
+  <textarea id="notes" rows="3" maxlength="1000"></textarea>
+  <p class="hint">Furnished, pets, near a train. Stick to the place and the dates, not the kind of person you want.</p>
+</div>
+
+<fieldset class="q">
+  <legend>How do we reach you?</legend>
+  <div class="f" data-field="name"><label for="name">Name</label><input id="name" type="text" maxlength="80" autocomplete="name"></div>
+  <div class="f" data-field="email"><label for="email">Email</label><input id="email" type="email" maxlength="160" autocomplete="email" autocapitalize="off" spellcheck="false"></div>
+  <div class="f" data-field="contact"><label for="contact">Instagram or phone <i>optional</i></label><input id="contact" type="text" maxlength="80" autocomplete="off" autocapitalize="off"></div>
+  <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
+</fieldset>
+
+<div class="q ticks" data-field="landlord_ok" data-show="leaving"><label class="tick"><input type="checkbox" id="landlord_ok"><span>I confirm it's up to me to ask my landlord for their written OK before anyone moves in.</span></label></div>
+<div class="q ticks" data-field="terms_ok"><label class="tick"><input type="checkbox" id="terms_ok"><span>I'm 18 or over, and I agree to the <a href="rules.html" target="_blank" rel="noopener">rules and privacy note</a>.</span></label></div>
+
+<div id="finish" hidden>
+<div id="flyer-phone"></div>
+<p class="fail" id="fail" role="alert" hidden></p>
+<button class="send" id="send" type="submit">Send it to Sublet Club</button>
+<p class="hint">We ask you both before we share your details.</p>
+</div>
+</div>
+</form>
+</div>
+<aside id="flyer-wide" aria-hidden="true"></aside>
+</div>
+
+<section id="done" class="done" hidden tabindex="-1">
+  <div id="flyer-done"></div>
+  <div><h1 id="done-title"></h1><p id="done-text"></p><p>Meanwhile, we're <a href="https://www.instagram.com/thesubletclub/" rel="noopener">@thesubletclub</a> on Instagram.</p>
+  <button class="again" id="again" type="button">Send another one</button></div>
+</section>
+</main>
+
+<footer><span><a href="rules.html">Rules and privacy</a> <a href="https://www.instagram.com/thesubletclub/" rel="noopener">Instagram</a></span></footer>
+
+<datalist id="nyc"></datalist>
+<noscript><p class="fail">This form needs JavaScript. You can also message @thesubletclub on Instagram.</p></noscript>
+<script src="app.js?v=2"></script>
+</body>
+</html>

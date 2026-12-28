@@ -1,0 +1,124 @@
+/* Sublet Club. Tokens from Arya/04_Business_Projects/Sublet Club/Branding/tokens/subletclub.css (the flyer). */
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url(fonts/courier-prime-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root { --yellow: #FFC83D; --ink: #15130F; --paper: #F6F2E7; --soft: #5C574B; --line: #8A8473; --red: #A3200D;
+  --font: Archivo, system-ui, sans-serif; --mono: "Courier Prime", ui-monospace, monospace; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.45 var(--font); }
+a { color: inherit; text-underline-offset: 3px; }
+.typed { font-family: var(--mono); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.top, main, footer { max-width: 1080px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+.top { padding-top: 22px; padding-bottom: 22px; }
+.logo { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: .02em; font-size: 19px; text-decoration: none; }
+.logo svg { width: 27px; height: 32px; }
+
+.progress { position: sticky; top: 0; z-index: 5; background: var(--paper); display: flex; align-items: center; gap: 14px; padding: 12px max(20px, calc((100vw - 1040px) / 2)); font-size: 15px; font-weight: 600; }
+.track { flex: 1; height: 12px; border: 2px solid var(--ink); }
+.track i { display: block; height: 100%; width: 0; background: var(--yellow); transition: width .25s ease-out; }
+#step { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.q, #finish { scroll-margin: 64px 0 24px; }
+@media (prefers-reduced-motion: reduce) { .track i { transition: none; } }
+
+h1 { font-size: clamp(33px, 8.6vw, 58px); line-height: 1.06; font-weight: 800; margin: 0; text-wrap: balance; }
+.intro { padding: 20px 0 34px; }
+.intro p { font-size: 20px; margin: 18px 0 0; max-width: 30em; }
+
+form { max-width: 600px; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.q { margin: 0 0 40px; }
+legend, .big { display: block; padding: 0; font-weight: 800; font-size: 23px; line-height: 1.2; margin: 0 0 14px; }
+label i { font-style: normal; font-weight: 400; color: var(--soft); font-size: 16px; }
+.hint { color: var(--soft); font-size: 16px; margin: 10px 0 0; }
+legend + .hint { margin: -8px 0 14px; }
+
+.sides { display: grid; gap: 10px; }
+.side { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; padding: 17px 20px; border: 2px solid var(--ink); cursor: pointer; }
+.side b { font-size: 21px; font-weight: 800; }
+.side span { font-size: 17px; }
+.side input, .chip input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer; }
+.side.leaving { background: var(--yellow); }
+.side.arriving { background: var(--ink); color: var(--yellow); }
+.chosen .side:not(:has(:checked)) { background: transparent; color: var(--ink); }
+.chosen .side.later:has(:checked) { background: var(--paper); box-shadow: inset 0 0 0 3px var(--ink); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 9px; }
+.chip { position: relative; display: inline-flex; }
+.chip span { padding: 11px 16px; border: 2px solid var(--ink); line-height: 1.25; }
+.chip :checked + span { background: var(--ink); color: var(--paper); }
+@media (hover: hover) { .chip:hover input:not(:checked) + span { background: #EAE4D2; } }
+
+.f + .f { margin-top: 18px; }
+.f.gap { margin-top: 20px; }
+.f label { display: block; font-weight: 600; margin: 0 0 6px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pair .f + .f { margin-top: 0; }
+input[type=text], input[type=email], input[type=date], select, textarea { width: 100%; min-width: 0; min-height: 52px; font: inherit; color: var(--ink); background: #FFFDF6; border: 2px solid var(--ink); border-radius: 0; padding: 11px 14px; margin: 0; -webkit-appearance: none; appearance: none; }
+input[type=date] { text-align: left; }
+@media (max-width: 420px) { input[type=date] { padding: 11px 9px; font-size: 16px; } }
+input::-webkit-date-and-time-value { text-align: left; }
+select { padding-right: 38px; background-image: url(chevron.svg); background-repeat: no-repeat; background-position: right 13px center; background-size: 14px; text-overflow: ellipsis; }
+textarea { resize: vertical; display: block; }
+::placeholder { color: #7A7466; opacity: 1; }
+#home_city_other, #cities_other { margin-top: 10px; }
+.money { position: relative; max-width: 220px; }
+.money span { position: absolute; left: 14px; top: 0; line-height: 52px; }
+.money input { padding-left: 30px; }
+.count { margin: 12px 0 0; font-size: 16px; min-height: 1.45em; }
+
+.tick { display: grid; grid-template-columns: 26px 1fr; gap: 12px; cursor: pointer; padding: 6px 0; }
+.tick input { -webkit-appearance: none; appearance: none; width: 26px; height: 26px; margin: 0; border: 2px solid var(--ink); background: #FFFDF6; cursor: pointer; }
+.tick input:checked { background: var(--ink) url(tick.svg) center / 16px no-repeat; }
+.ticks { margin-bottom: 30px; }
+
+:is(input, select, textarea, button, a):focus-visible, .chip input:focus-visible + span, .side:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+.err { color: var(--red); font-weight: 600; font-size: 16px; margin: 8px 0 0; }
+.bad :is(input[type=text], input[type=email], input[type=date], select, .tick input), .bad .chip span { border-color: var(--red); }
+.fail { color: var(--red); font-weight: 600; margin: 0 0 16px; }
+.trap { position: absolute; left: -9999px; height: 1px; overflow: hidden; }
+
+.send, .again { font: inherit; font-weight: 800; cursor: pointer; border: 2px solid var(--ink); border-radius: 0; }
+.send { width: 100%; font-size: 20px; padding: 17px 20px; background: var(--yellow); color: var(--ink); }
+.send:hover { background: #FFD564; }
+.send:disabled { opacity: .6; cursor: default; }
+.again { background: none; color: var(--ink); font-size: 17px; padding: 11px 18px; margin-top: 14px; }
+
+/* The flyer: the answers, typed onto the sheet. Yellow = leaving, ink = arriving, paper = later. */
+.flyer { --sheet: var(--yellow); --type: var(--ink); max-width: 320px; }
+.flyer.arriving { --sheet: var(--ink); --type: var(--yellow); }
+.flyer.later { --sheet: #E3DCC6; }
+.sheet { background: var(--sheet); color: var(--type); padding: 26px 24px 30px; min-height: 292px; }
+.sheet h2 { margin: 0 0 18px; font-size: 33px; line-height: 1.05; font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: .02em; }
+.sheet p { margin: 0 0 9px; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+.tabs { display: flex; gap: 5px; height: 88px; }
+.tabs i { flex: 1; background: var(--sheet); color: var(--type); display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; font-size: 11px; font-style: normal; white-space: nowrap; }
+.tabs i.gone { visibility: hidden; }
+#flyer-phone { margin: 0 0 30px; }
+#flyer-wide { display: none; }
+
+.done { padding: 20px 0 60px; display: grid; gap: 34px; outline: none; }
+.done p { font-size: 20px; max-width: 28em; }
+.done h1 { overflow-wrap: anywhere; }
+.done .tabs i.torn { animation: tear .9s .5s cubic-bezier(.5, 0, .9, .5) forwards; transform-origin: 50% 0; }
+@keyframes tear { 25% { transform: rotate(5deg); } to { transform: translateY(120px) rotate(24deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .done .tabs i.torn { animation: none; visibility: hidden; } }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-top: 24px; padding-bottom: max(34px, env(safe-area-inset-bottom)); font-size: 16px; }
+footer a + a { margin-left: 16px; }
+
+.rules { max-width: 680px; padding-top: 14px; padding-bottom: 40px; }
+.rules h1 { font-size: clamp(30px, 7vw, 44px); }
+.rules h2 { font-size: 23px; line-height: 1.2; margin: 38px 0 10px; }
+.rules li { margin: 0 0 9px; }
+.rules ul { padding-left: 22px; margin: 0; }
+
+@media (min-width: 900px) {
+  .grid { display: grid; grid-template-columns: minmax(0, 600px) 320px; justify-content: space-between; gap: 60px; }
+  #flyer-wide { display: block; }
+  #flyer-wide .flyer { position: sticky; top: 72px; margin-top: 26px; }
+  #flyer-phone { display: none; }
+  .sides { grid-template-columns: 1fr 1fr 1fr; }
+  .side { flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 18px; }
+  .done { grid-template-columns: 320px 1fr; gap: 70px; padding-top: 40px; }
+}
